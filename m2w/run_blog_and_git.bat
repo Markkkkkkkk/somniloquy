@@ -1,6 +1,7 @@
 @echo off
 REM 1. 激活 conda 环境，更改输出文字编码。
 chcp 65001
+cd /d "%~dp0"
 echo 1. 运行myblog.exe
 myblog.exe
 if errorlevel 1 (
