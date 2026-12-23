@@ -1158,9 +1158,9 @@ CREATE TABLE iam_user_role (
 ```mermaid
 flowchart TD
     A["HTTP 请求"] --> B["Istio IngressGateway"]
-    B -->|"Envoy ext_authz HTTP Check"| C["micro-extauthz 引擎<br/>1. 校验 Authorization Token<br/>2. 提取 (client_id, user_id, roles)<br/>3. 匹配 Redis: 当前角色是否有权调用 (Method + Path)"]
+    B -->|"Envoy ext_authz HTTP Check"| C["micro-extauthz 引擎<br/>① 校验 Authorization Token<br/>② 提取 (client_id, user_id, roles)<br/>③ 匹配 Redis: 当前角色是否有权调用 (Method + Path)"]
     C -->|"鉴权失败 / 校验不合法"| D["返回 401 或 403<br/>(拦截流量，不进内网)"]
-    C -->|"鉴权通过 (200 OK)"| E["向后注入 Headers:<br/>- X-User-Id: 1001<br/>- X-Client-Id: acp-web<br/>- X-Data-Scope: DEPT<br/>- X-Dept-Id: 10"]
+    C -->|"鉴权通过 (200 OK)"| E["向后注入 Headers:<br/>· X-User-Id: 1001<br/>· X-Client-Id: acp-web<br/>· X-Data-Scope: DEPT<br/>· X-Dept-Id: 10"]
     E --> F["下游业务微服务集群"]
 ```
 
