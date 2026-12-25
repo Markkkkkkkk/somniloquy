@@ -66,7 +66,7 @@ flowchart LR
 
 其实两者底层完全一致——群晖只是从 **DSM 7.2** 起把旧版 `Docker` 更名升级为 `Container Manager`，并在网页端补齐了原生的“项目（Docker Compose）”管理能力（下图即为升级前套件中心里显示的旧版 `Docker` 套件）：
 
-![DSM 7.1 时期套件中心中仍显示为 Docker 套件](../../../.agents/temp/picture/used/dsm-installed-packages.png)
+![DSM 7.1 时期套件中心中仍显示为 Docker 套件](https://image.hyly.net/i/2026/12/25/13324157ac9dd8044910dab325e4f146.webp)
 
 不过在从 `DSM 7.1.1-42962 Update 4` 升级到新版本（当前已升至 `DSM 7.4.1-90080 Update 2`）时，群晖控制面板里直接点“下载”经常毫无反应或进度条重置。这是因为群晖跨大版本升级需要**过渡跳板包**，网页端自动下载往往无法直跨多级版本。正确做法是：
 1. 访问群晖官方下载中心，选择对应型号（如 **DS920+**）；
@@ -134,7 +134,7 @@ flowchart TB
    ```
    输出类似 `uid=1024(<账号名>) gid=100(users) groups=100(users),101(administrators)`（不同机器的管理员 UID 一般从 `1024` / `1026` 起递增，以你本机实测输出为准），记下对应的 UID 和 `100`（实操过程如下图所示）：
 
-![PowerShell 通过 SSH 自定义高位端口登录群晖查询 UID 与 GID](../../../.agents/temp/picture/used/ssh-custom-port-uid-check.png)
+![PowerShell 通过 SSH 自定义高位端口登录群晖查询 UID 与 GID](https://image.hyly.net/i/2026/12/25/9949da7daa68538a6cb0324881687a6f.webp)
 
 ### 经实测验证的 compose.yaml 配置
 
@@ -247,14 +247,14 @@ flowchart TD
 
    下图为在 DS920+ 上实际运行全盘查重时的界面：挂载本地黑体后全中文显示清晰无方块，顶部 `/storage` 未勾选“参考文件夹”，采用 **哈希 + Blake3** 正在高速分析 **`993,372`（近百万）个文件** 的部分哈希：
 
-![Czkawka 网页版全中文界面 Blake3 哈希扫描近百万文件进度](../../../.agents/temp/picture/used/czkawka-scanning-blake3.png)
+![Czkawka 网页版全中文界面 Blake3 哈希扫描近百万文件进度](https://image.hyly.net/i/2026/12/25/11f28269d5d5142616929ba2beab79f1.webp)
 
 3. **智能勾选与执行硬链接**：
    扫描完成后不要人工逐条勾选，点击列表下方的 **选择 > 除最旧的全部选中**（或 **除最新的全部选中**），让每组自动保留一份不打勾的本体，其余副本全部打勾。确认无误后，点击底部的 **硬链接（Hardlink）**（**千万别点错成旁边的删除 Delete！**）。
 
    来看一下我全盘首轮扫出来的震撼战果（下图）：**在 `142,437` 个重复组中，一共揪出 `237,011` 个重复文件，整整占用了 `898.67 GiB` 的冗余空间！** 排在最前面的就是多份重复存放的 10.05 GiB CentOS 系统镜像、5.51 GiB Windows 镜像、3+ GiB 数据库备份包，以及大量重复收藏的培训视频和电子书。底部工具栏从左到右依次为 `选择`、`排序`、`删除`、`移动`、`保存`、`软链接`、`硬链接`，操作前务必盯准最右侧的 **`硬链接`** 按钮：
 
-![Czkawka 全盘查重实测结果：发现 237011 个重复项共占 898.67 GiB](../../../.agents/temp/picture/used/czkawka-duplicates-result-898gib.png)
+![Czkawka 全盘查重实测结果：发现 237011 个重复项共占 898.67 GiB](https://image.hyly.net/i/2026/12/25/d09db6f4d2d1a9158f868817271cf63d.webp)
 4. **优雅退出保存配置（无 `X` 关闭按钮怎么办？）**：
    Czkawka 是桌面 GTK 程序，所有设置先存在内存中，只有正常退出才会写入硬盘（`--save_at_exit true`）。如果直接点 Container Manager 强停容器，刚配好的规则就会丢。
    由于容器内的 Openbox 隐藏了窗口标题栏，右上角看不到 `X` 按钮——正确姿势是：**鼠标在 Czkawka 界面内点一下获取焦点，按键盘快捷键 `Alt + F4`（或 `Ctrl + Q`）**，软件会正常落盘关闭，2–3 秒后守护进程自动将其重新拉起，配置即永久写入磁盘。
@@ -298,7 +298,7 @@ flowchart TD
 
 对照上文主数据共享文件夹逻辑容量 `6.19 TB` 与下面存储管理器的实时面板可以看到：在 Btrfs 透明压缩、硬链接去重与历史快照共同作用下，当前 `存储空间 1`（总计 `41.88 TB`）的实际物理已用空间控制在 **`5.67 TB（14%）`**，剩余可用空间高达 `36.21 TB（86%）`：
 
-![群晖存储空间 1 Btrfs 物理已用空间与可用容量实测面板](../../../.agents/temp/picture/used/storage-volume1-btrfs.png)
+![群晖存储空间 1 Btrfs 物理已用空间与可用容量实测面板](https://image.hyly.net/i/2026/12/25/bc7d474dfcfa10c3f87bbb590521d00a.webp)
 
 ### 通过 SSH 验证硬链接是否真正生效
 
