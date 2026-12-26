@@ -1,9 +1,9 @@
-/m2w/config/user.json
-/.idea/inspectionProfiles/Project_Default.xml
-/.idea/misc.xml
-/.idea/modules.xml
-/.idea/somniloquy.iml
-/.idea/vcs.xml
-/.idea/workspace.xml
+# 隐藏本地私人配置与运行期同步记录（仅保留样例文件，本地文件继续供 WPS 私人同步）
+/m2w/config/*
+!/m2w/config/user.example.json
+
+# 忽略 JetBrains IDE 配置目录
+/.idea/
+
 /article/朝花夕拾/
 /.agents/
