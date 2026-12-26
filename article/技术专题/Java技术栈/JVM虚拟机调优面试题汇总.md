@@ -1694,7 +1694,7 @@ Shenandoah 作为一款第一个不由 Oracle 开发的 HotSpot 收集器，被�
 
 #### 产生的问题
 
-1. ![image-20220225222830851](JVM调优.assets/image-20220225222830851.png)
+![JVM 三色标记法对象漏标问题示意图](https://image.hyly.net/i/2026/12/26/c6858dfc9d136c5fe6566ae0743e7f9c.webp)
 
 ## 什么叫做阻塞队列的有界和无界，实际中有用过吗？
 

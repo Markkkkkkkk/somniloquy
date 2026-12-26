@@ -4146,7 +4146,7 @@ http://node1.itcast.cn:5601/status
 
 #### 查看Elasticsearch的状态
 
-点击![](C:\Users\30735\AppData\Local\Temp\ksohtml45204\wps1.jpg)![image.png](https://image.hyly.net/i/2025/09/25/47f57f6b21a915c98a8fe6ef896e5cc0-0.webp)按钮，再点击「Index Management」，可以查看到Elasticsearch集群中的索引状态。
+点击![image.png](https://image.hyly.net/i/2025/09/25/47f57f6b21a915c98a8fe6ef896e5cc0-0.webp)按钮，再点击「Index Management」，可以查看到Elasticsearch集群中的索引状态。
 
 ![image.png](https://image.hyly.net/i/2025/09/25/5a2d17f78de4f5cbb7bbf70f2c48cca3-0.webp)
 
@@ -4184,7 +4184,7 @@ http://node1.itcast.cn:5601/status
 
 #### 使用探索数据功能
 
-点击![](C:\Users\30735\AppData\Local\Temp\ksohtml45204\wps2.jpg)![image.png](https://image.hyly.net/i/2025/09/25/ac897a1ff8d4ebd256e34317e920a577-0.webp)按钮可以打开Discovery页面。
+点击![image.png](https://image.hyly.net/i/2025/09/25/ac897a1ff8d4ebd256e34317e920a577-0.webp)按钮可以打开Discovery页面。
 
 ![image.png](https://image.hyly.net/i/2025/09/25/f91e7c5d5a4fef5e86316c3282366b30-0.webp)
 

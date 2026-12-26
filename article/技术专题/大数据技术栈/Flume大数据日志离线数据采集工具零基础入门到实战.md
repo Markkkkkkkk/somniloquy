@@ -427,7 +427,7 @@ Flume是Cloudera提供的一个高可用的，高可靠的，分布式的海量�
 3. 添加CustomParameterInterceptor的有参构造方法。并对相应的变量进行处理。将配置文件中传过来的unicode编码进行转换为字符串。
 4. 写具体的要处理的逻辑intercept()方法，一个是单个处理的，一个是批量处理。
 5. 接口中定义了一个内部接口Builder，在configure方法中，进行一些参数配置。并给出，在flume的conf中没配置一些参数时，给出其默认值。通过其builder方法，返回一个CustomParameterInterceptor对象。
-6. ![](C:\Users\30735\AppData\Local\Temp\ksohtml20212\wps1.jpg)定义一个静态类，类中封装MD5加密方法
+6. 定义一个静态类，类中封装MD5加密方法
 7. 通过以上步骤，自定义拦截器的代码开发已完成，然后打包成jar， 放到Flume的根目录下的lib中
 
 ![image.png](https://image.hyly.net/i/2025/09/28/e7a9320006b6e524e282cf6d7c2ab290-0.webp)
