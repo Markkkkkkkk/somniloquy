@@ -3865,7 +3865,8 @@ Job，主要用于负责**批量处理(一次要处理指定数量任务)短暂�
 
 Job的资源清单文件：
 
-```apiVersion:
+```yaml
+apiVersion:
 kind: Job # 类型
 metadata: # 元数据
 name: # rs名称
